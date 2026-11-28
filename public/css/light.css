@@ -1,0 +1,266 @@
+:root {
+  color-scheme: light;
+}
+html {
+  color-scheme: light;
+}
+body {
+  background: #e2e4e7;
+  color: #20252c;
+}
+button,
+.button {
+  background: #fff;
+  color: #262b33;
+  border-color: #d8dde3;
+}
+button:hover,
+.button:hover {
+  border-color: #a8790b;
+}
+.gold {
+  background: linear-gradient(125deg, #f5ce4d, #e7b62f);
+  color: #28220f;
+  border: 0;
+}
+input,
+select,
+textarea {
+  background: #fff;
+  color: #20252c;
+  border-color: #d3d9e0;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #737d89;
+}
+label,
+.description {
+  color: #46505b;
+}
+.muted,
+.benefits,
+.category,
+.info-strip p,
+footer,
+.logo span {
+  color: #626d79;
+}
+.logo,
+em,
+.eyebrow,
+.price,
+.total strong,
+.payment-number,
+.payment-sum,
+.contact-links a {
+  color: #906609;
+}
+.header,
+footer,
+.info-strip,
+.cart-line,
+.tabs,
+.order-money {
+  border-color: #dce1e7;
+}
+.header {
+  height: 96px;
+}
+.header nav {
+  gap: 16px;
+}
+.card,
+dialog,
+.admin-product,
+.order-card {
+  background: #fff;
+  border-color: #dce1e7;
+  color: #20252c;
+  box-shadow: 0 8px 30px #24344a08;
+}
+dialog::backdrop {
+  background: #24303e66;
+}
+.photo-button,
+.gallery-main,
+.cart-line img,
+.photo-item {
+  background: #e9ebee;
+}
+.photo-item,
+.quantity,
+.thumbs button {
+  border-color: #d3d9e0;
+}
+.quantity button {
+  background: transparent;
+}
+.badge {
+  background: #ffffffeb;
+  color: #384250;
+  box-shadow: 0 2px 8px #0001;
+}
+.stock {
+  color: #357549;
+}
+.stock.out {
+  color: #6b7280;
+}
+.notice {
+  background: #fff7df;
+  border-color: #e6cb80;
+  color: #5b4a20;
+}
+.error {
+  color: #b22b37;
+}
+.empty {
+  border-color: #cfd6df;
+  color: #626d79;
+  background: #ffffff80;
+}
+.payment-card {
+  background: linear-gradient(130deg, #fff3cd, #fff);
+  border-color: #ddc275;
+}
+.order-header h3,
+.order-money,
+.photo-item .main-photo {
+  color: #906609;
+}
+.hero {
+  gap: 36px;
+  min-height: 560px;
+}
+.hero-room {
+  position: relative;
+  align-self: center;
+  background: #e0e3e7;
+  border: 1px solid #dce2e8;
+  border-radius: 120px 120px 24px 24px;
+  overflow: hidden;
+}
+.hero-room > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.room-caption {
+  padding: 0 28px 26px;
+  display: grid;
+  gap: 7px;
+}
+.room-caption span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #626d79;
+}
+.room-caption strong {
+  font-size: 17px;
+  color: #35404b;
+}
+.account-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.account-tabs button {
+  flex: 1;
+}
+.account-identity,
+.customer-order-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.account-identity h3 {
+  margin: 0;
+}
+.account-identity p {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+.customer-order {
+  padding: 18px;
+  border: 1px solid #dce1e7;
+  border-radius: 12px;
+  margin: 14px 0;
+}
+.customer-order-heading strong {
+  color: #906609;
+}
+.customer-order-heading span {
+  font-size: 13px;
+}
+.customer-order ul {
+  padding-left: 20px;
+}
+.customer-order p:last-child {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+#account-modal {
+  width: min(600px, 94vw);
+}
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 24px;
+  }
+  .hero h1 {
+    font-size: 56px;
+  }
+}
+@media (max-width: 600px) {
+  .header {
+    height: 82px;
+    padding: 0 16px;
+  }
+  .header nav {
+    gap: 8px;
+  }
+  .header nav button {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+  .header .logo {
+    font-size: 23px;
+  }
+  .header .logo span {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 30px 0;
+    min-height: 0;
+  }
+  .hero h1 {
+    font-size: 52px;
+    letter-spacing: -2px;
+  }
+  .hero-room {
+    width: 100%;
+    border-radius: 80px 80px 20px 20px;
+  }
+  .hero-room > img {
+    height: 240px;
+    object-fit: contain;
+  }
+  .room-caption {
+    padding: 0 22px 20px;
+  }
+  .room-caption strong {
+    font-size: 16px;
+  }
+  .account-identity,
+  .customer-order-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+

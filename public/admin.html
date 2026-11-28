@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HouseStock — керування</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/light.css" />
+    <script type="module" src="/js/admin.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <a class="logo" href="/">HouseStock<span>ПАНЕЛЬ ПРОДАВЦЯ</span></a>
+      <nav>
+        <a href="/">До магазину</a><button id="logout" hidden>Вийти</button>
+      </nav>
+    </header>
+    <main>
+      <section id="login-panel" class="login-panel">
+        <p class="eyebrow">ЛАСКАВО ПРОСИМО</p>
+        <h1>Ваш магазин.<br /><em>Під контролем.</em></h1>
+        <form id="login-form">
+          <label
+            >Логін<input
+              name="login"
+              autocomplete="username"
+              required
+              maxlength="100" /></label
+          ><label
+            >Пароль<input
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              maxlength="200"
+          /></label>
+          <p id="login-error" class="error" role="alert"></p>
+          <button class="gold wide">Увійти</button>
+        </form>
+      </section>
+      <section id="dashboard" hidden>
+        <div class="admin-title">
+          <div>
+            <p class="eyebrow">HOUSESTOCK / КЕРУВАННЯ</p>
+            <h2>Панель магазину</h2>
+          </div>
+          <span class="muted">Усе важливе — в одному місці</span>
+        </div>
+        <nav class="tabs">
+          <button data-tab="products" class="gold">Товари</button
+          ><button data-tab="orders">Замовлення</button
+          ><button data-tab="settings">Налаштування</button>
+        </nav>
+        <p id="admin-message" role="status"></p>
+        <div id="tab-products">
+          <div class="toolbar">
+            <input
+              id="product-search"
+              placeholder="Пошук за назвою"
+              aria-label="Пошук товарів"
+            /><button id="new-product" class="gold">Додати товар</button>
+          </div>
+          <div id="admin-products"></div>
+          <div class="pager">
+            <button id="products-prev">Назад</button
+            ><span id="products-page"></span
+            ><button id="products-next">Далі</button>
+          </div>
+        </div>
+        <div id="tab-orders" hidden>
+          <div class="toolbar">
+            <input
+              id="order-search"
+              placeholder="Номер замовлення або телефон"
+              aria-label="Пошук замовлень"
+            /><button id="refresh-orders">Оновити</button>
+          </div>
+          <div id="admin-orders"></div>
+          <div class="pager">
+            <button id="orders-prev">Назад</button><span id="orders-page"></span
+            ><button id="orders-next">Далі</button>
+          </div>
+        </div>
+        <div id="tab-settings" hidden>
+          <form id="settings-form" class="settings-form">
+            <h3>Реквізити ПриватБанку</h3>
+            <label
+              >Номер картки (16 цифр)<input
+                name="cardNumber"
+                required
+                inputmode="numeric"
+                maxlength="23" /></label
+            ><label
+              >ПІБ одержувача коштів<input
+                name="recipient"
+                required
+                maxlength="200" /></label
+            ><label
+              >Передоплата для післяплати, ₴<input
+                name="codPrepayment"
+                type="number"
+                min="0"
+                max="1000000"
+                step="0.01"
+                required
+            /></label>
+            <h3>Зв’язок із покупцем</h3>
+            <label
+              >Телефон для квитанцій<input
+                name="phone"
+                type="tel"
+                placeholder="+380…"
+                required /></label
+            ><label
+              >Нік Telegram (необов’язково)<input
+                name="telegram"
+                placeholder="@housestock"
+                maxlength="40" /></label
+            ><label
+              >Номер Viber (необов’язково)<input
+                name="viber"
+                type="tel"
+                placeholder="+380…" /></label
+            ><label
+              >Додаткова підказка покупцеві<textarea
+                name="hint"
+                rows="4"
+                maxlength="2000"
+              ></textarea></label
+            ><button class="gold">Зберегти налаштування</button>
+            <p class="muted">
+              Реквізити фіксуються в кожному замовленні на момент його
+              створення.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <dialog id="edit-modal">
+      <div class="dialog-head">
+        <h2 id="edit-title">Новий товар</h2>
+        <button data-close aria-label="Закрити">✕</button>
+      </div>
+      <form id="product-form">
+        <label>Назва<input name="name" maxlength="180" required /></label
+        ><label
+          >Опис<textarea
+            name="description"
+            rows="5"
+            maxlength="10000"
+          ></textarea>
+        </label>
+        <div class="two-cols">
+          <label
+            >Ціна, ₴<input
+              name="price"
+              type="number"
+              min="0.01"
+              max="1000000"
+              step="0.01"
+              required /></label
+          ><label
+            >Категорія<input
+              name="category"
+              required
+              maxlength="80"
+              list="categories" /><datalist id="categories"></datalist
+          ></label>
+        </div>
+        <label class="check"
+          ><input type="checkbox" name="inStock" checked /> У наявності</label
+        ><label
+          >Фотографії (від 1 до 5)<input
+            id="photo-input"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+        /></label>
+        <p class="muted">
+          Автоматичне стиснення до 800 px, якість 0.75. Перше фото показується
+          на вітрині.
+        </p>
+        <div id="photo-list" class="photo-list"></div>
+        <p id="product-error" class="error" role="alert"></p>
+        <button id="save-product" class="gold wide">Зберегти товар</button>
+      </form>
+    </dialog>
+    <div id="toast" role="status" class="toast" hidden></div>
+  </body>
+</html>
+

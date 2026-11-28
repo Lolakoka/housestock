@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#fbfaf7" />
+    <title>HouseStock — речі для вашої оселі</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/light.css" />
+    <link rel="stylesheet" href="/css/unslop.css" />
+    <script type="module" src="/js/store.js"></script>
+    <script type="module" src="/js/account.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <a class="logo" href="/">HouseStock<span>ДІМ І ЗАТИШОК</span></a>
+      <nav>
+        <button id="account-open" type="button">Увійти</button>
+        <a href="#catalog">Каталог</a
+        ><button id="cart-open" class="gold">
+          Кошик <span id="cart-count">0</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Речі для дому</p>
+          <h1>Затишок складається<br />з <em>простих речей</em></h1>
+          <p class="muted">
+            Обирайте деталі для дому, які хочеться бачити щодня.
+          </p>
+          <a class="button gold" href="#catalog">Переглянути каталог</a>
+          <p class="benefits">Доставка Новою Поштою та Укрпоштою по Україні</p>
+        </div>
+        <div class="hero-room">
+          <img
+            src="/assets/cozy-room.svg"
+            alt="Затишний куточок із м’яким кріслом, столиком і рослиною"
+            width="600"
+            height="520"
+          />
+        </div>
+      </section>
+      <section id="catalog">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Каталог HouseStock</p>
+            <h2>Для вашої оселі</h2>
+          </div>
+          <span id="result-count" class="muted"></span>
+        </div>
+        <div class="filters">
+          <label class="search"
+            >Пошук<input
+              id="search"
+              type="search"
+              placeholder="Що шукаємо для оселі?"
+              maxlength="180" /></label
+          ><label
+            >Категорія<select id="category">
+              <option value="">Усі категорії</option>
+            </select></label
+          >
+        </div>
+        <p id="catalog-message" role="status"></p>
+        <div id="products" class="grid"></div>
+        <div class="pager">
+          <button id="prev">Назад</button><span id="page-label"></span
+          ><button id="next">Далі</button>
+        </div>
+      </section>
+      <section class="info-strip">
+        <div>
+          <h3>По всій Україні</h3>
+          <p>Нова Пошта та Укрпошта. Відділення чи поштомат — обираєте ви.</p>
+        </div>
+        <div>
+          <h3>Зручна оплата</h3>
+          <p>Переказ на ФОП через ПриватБанк або післяплата з передоплатою.</p>
+        </div>
+        <div>
+          <h3>Завжди на зв’язку</h3>
+          <p>Контакти продавця та реквізити доступні під час оформлення.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="logo" href="/">HouseStock</a
+      ><span>Речі, з якими затишно вдома.</span
+      ><a href="/admin.html">Для продавця</a>
+    </footer>
+    <dialog id="account-modal">
+      <div class="dialog-head">
+        <h2 id="account-title">Ваш кабінет</h2>
+        <button data-close aria-label="Закрити">✕</button>
+      </div>
+      <div id="account-auth">
+        <div class="account-tabs" role="group" aria-label="Вхід або реєстрація">
+          <button
+            id="account-login-tab"
+            type="button"
+            class="gold"
+            aria-pressed="true"
+          >
+            Увійти</button
+          ><button id="account-register-tab" type="button" aria-pressed="false">
+            Зареєструватися
+          </button>
+        </div>
+        <p class="muted">Зберігайте свої замовлення в особистому кабінеті.</p>
+        <form id="account-form">
+          <label id="account-name-label" hidden
+            >Ім’я<input
+              id="account-name"
+              autocomplete="name"
+              minlength="2"
+              maxlength="100"
+              disabled
+          /></label>
+          <label
+            >Електронна пошта<input
+              id="account-email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="254"
+              placeholder="you@example.com"
+          /></label>
+          <label
+            >Пароль<input
+              id="account-password"
+              type="password"
+              autocomplete="current-password"
+              required
+              maxlength="72"
+          /></label>
+          <p id="account-password-hint" class="muted" hidden>
+            Щонайменше 10 символів. Використовуйте унікальний пароль.
+          </p>
+          <label id="account-confirm-label" hidden
+            >Повторіть пароль<input
+              id="account-confirm"
+              type="password"
+              autocomplete="new-password"
+              maxlength="72"
+              disabled
+          /></label>
+          <p id="account-error" class="error" role="alert"></p>
+          <button id="account-submit" class="gold wide" type="submit">
+            Увійти
+          </button>
+        </form>
+      </div>
+      <div id="account-profile" hidden>
+        <div class="account-identity">
+          <div>
+            <h3 id="account-user-name"></h3>
+            <p id="account-user-email" class="muted"></p>
+          </div>
+          <button id="account-logout" type="button">Вийти</button>
+        </div>
+        <h3>Мої замовлення</h3>
+        <p class="muted">
+          Тут відображаються замовлення, оформлені після входу в цей обліковий
+          запис.
+        </p>
+        <div id="account-orders" aria-live="polite"></div>
+        <div class="pager">
+          <button id="account-orders-prev" type="button">Назад</button
+          ><span id="account-orders-page"></span
+          ><button id="account-orders-next" type="button">Далі</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="product-modal">
+      <div class="dialog-head">
+        <h2>Деталі товару</h2>
+        <button data-close aria-label="Закрити">✕</button>
+      </div>
+      <div id="product-detail"></div>
+    </dialog>
+    <dialog id="cart-modal">
+      <div class="dialog-head">
+        <h2>Ваш кошик</h2>
+        <button data-close aria-label="Закрити">✕</button>
+      </div>
+      <div id="cart-items"></div>
+      <div class="total">
+        <span>Разом</span><strong id="cart-total"></strong>
+      </div>
+      <p class="muted">
+        Доставка та комісія перевізника оплачуються окремо за його тарифами.
+      </p>
+      <button id="checkout-open" class="gold wide">Оформити замовлення</button>
+    </dialog>
+    <dialog id="checkout-modal">
+      <div class="dialog-head">
+        <h2>Оформлення замовлення</h2>
+        <button data-close aria-label="Закрити">✕</button>
+      </div>
+      <form id="checkout-form">
+        <h3>Одержувач</h3>
+        <label
+          >Прізвище, ім’я та по батькові<input
+            name="name"
+            required
+            minlength="5"
+            maxlength="200"
+            autocomplete="name"
+            placeholder="Іваненко Іван Іванович" /></label
+        ><label
+          >Телефон<input
+            name="phone"
+            type="tel"
+            required
+            autocomplete="tel"
+            placeholder="+380 67 123 45 67"
+        /></label>
+        <h3>Доставка</h3>
+        <label
+          >Служба доставки<select name="service" id="delivery-service">
+            <option value="np">Нова Пошта</option>
+            <option value="ukr">Укрпошта</option>
+          </select></label
+        >
+        <div id="np-fields">
+          <label class="check"
+            ><input type="checkbox" id="np-manual" /> Ввести адресу
+            вручну</label
+          >
+          <p class="muted">
+            Якщо довідник недоступний або населений пункт не знайдено,
+            скористайтеся ручним введенням.
+          </p>
+          <label
+            >Місто / село<input
+              id="np-city"
+              autocomplete="off"
+              placeholder="Почніть вводити назву"
+          /></label>
+          <div id="city-results" class="suggestions"></div>
+          <p id="delivery-message" role="status"></p>
+          <div id="warehouse-auto">
+            <label
+              >Пошук відділення або поштомата<input
+                id="warehouse-search"
+                placeholder="Номер або адреса" /></label
+            ><label
+              >Відділення / поштомат<select id="np-warehouse">
+                <option value="">Спочатку виберіть місто</option>
+              </select></label
+            >
+          </div>
+          <label id="warehouse-manual" hidden
+            >Номер відділення або адреса<input id="np-address" maxlength="300"
+          /></label>
+        </div>
+        <div id="ukr-fields" hidden>
+          <label>Область<select id="ukr-region"></select></label
+          ><label
+            >Місто / населений пункт<input
+              id="ukr-city"
+              maxlength="180" /></label
+          ><label
+            >Поштовий індекс<input
+              id="ukr-index"
+              inputmode="numeric"
+              maxlength="5"
+              pattern="[0-9]{5}" /></label
+          ><a
+            href="https://index.ukrposhta.ua/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Перевірити індекс на сайті Укрпошти</a
+          ><label
+            >Номер відділення або вулиця й будинок<input
+              id="ukr-address"
+              maxlength="300"
+          /></label>
+        </div>
+        <h3>Оплата</h3>
+        <label class="radio"
+          ><input type="radio" name="payment" value="full" checked /> Повна
+          оплата переказом на ФОП через ПриватБанк</label
+        ><label class="radio"
+          ><input type="radio" name="payment" value="cod" /> Післяплата з
+          передоплатою</label
+        >
+        <p id="cod-hint" class="notice"></p>
+        <div id="checkout-amounts" class="total"></div>
+        <p class="muted">
+          Доставка та комісія за післяплату не входять у вартість товарів.
+        </p>
+        <p id="checkout-error" role="alert" class="error"></p>
+        <button type="submit" class="gold wide">
+          Створити замовлення та перейти до оплати
+        </button>
+      </form>
+    </dialog>
+    <dialog id="payment-modal">
+      <div class="dialog-head">
+        <h2>Замовлення прийнято</h2>
+        <button data-close aria-label="Закрити">✕</button>
+      </div>
+      <div id="payment-content"></div>
+    </dialog>
+    <div id="toast" role="status" class="toast" hidden></div>
+  </body>
+</html>
+
