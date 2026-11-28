@@ -99,18 +99,6 @@ async function load() {
       $("#category").append(o);
     }
     $("#category").value = category;
-    const links = $("#category-links");
-    links.replaceChildren();
-    for (const name of ["", ...data.categories]) {
-      const item = button(name || "Усі товари", () => {
-        $("#category").value = name;
-        page = 1;
-        load();
-        $("#catalog").scrollIntoView({ behavior: "smooth" });
-      });
-      item.classList.toggle("active", name === category);
-      links.append(item);
-    }
     const root = $("#products");
     root.replaceChildren();
     for (const p of data.items) {
@@ -161,12 +149,6 @@ $("#search").oninput = () => {
     page = 1;
     load();
   }, 300);
-};
-$("#search").onkeydown = (event) => {
-  if (event.key === "Enter") {
-    event.preventDefault();
-    $("#catalog").scrollIntoView({ behavior: "smooth" });
-  }
 };
 $("#category").onchange = () => {
   page = 1;
