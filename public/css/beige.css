@@ -1,0 +1,90 @@
+:root {
+  --sand-page: #f0e4d2;
+  --sand-surface: #f9f0e2;
+  --sand-field: #fff8ed;
+  --sand-border: #d8c7af;
+  --sand-text: #292219;
+}
+
+body,
+.storefront {
+  background: var(--sand-page);
+  color: var(--sand-text);
+}
+
+.card,
+dialog,
+.admin-product,
+.order-card,
+.catalog-sidebar,
+.customer-order {
+  background: var(--sand-surface);
+  border-color: var(--sand-border);
+  color: var(--sand-text);
+}
+
+input,
+select,
+textarea,
+button:not(.gold):not(.product-name):not(.photo-button),
+.button:not(.gold) {
+  background: var(--sand-field);
+  border-color: var(--sand-border);
+  color: var(--sand-text);
+}
+
+.storefront #account-open,
+.storefront #cart-open,
+.storefront .quantity button {
+  background: transparent;
+  border-color: transparent;
+}
+
+#catalog .photo-button,
+.photo-button,
+.gallery-main,
+.photo-item,
+.cart-line img,
+.storefront .detail-quantity .quantity {
+  background: #eee1ce;
+}
+
+.badge,
+.empty,
+.notice,
+.payment-card {
+  background: var(--sand-field);
+  border-color: var(--sand-border);
+}
+
+.header,
+footer,
+.tabs,
+.cart-line,
+.order-money {
+  border-color: var(--sand-border);
+}
+
+@keyframes rgb-halo {
+  0%, 100% {
+    box-shadow: -5px 0 15px #ed5e9b88, 5px 0 15px #44bfe888, 0 7px 18px #f6c94c77;
+  }
+  50% {
+    box-shadow: -5px 0 16px #4abce888, 5px 0 16px #ec66a488, 0 7px 18px #b574e177;
+  }
+}
+
+button:not(:disabled):not(.product-name):is(:hover, :focus-visible),
+.button:is(:hover, :focus-visible),
+.showcase-card:is(:hover, :focus-visible) {
+  animation: rgb-halo 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):not(.product-name):is(:hover, :focus-visible),
+  .button:is(:hover, :focus-visible),
+  .showcase-card:is(:hover, :focus-visible) {
+    animation: none;
+    box-shadow: -4px 0 12px #ed5e9b88, 4px 0 12px #44bfe888, 0 5px 14px #f6c94c77;
+  }
+}
