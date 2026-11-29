@@ -20,6 +20,14 @@
   border-bottom: 1px solid #26262e;
   padding-bottom: 20px;
 }
+
+#dashboard > [id^="tab-"]:not([hidden]) {
+  animation: tab-content-enter 240ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dashboard > [id^="tab-"]:not([hidden]) { animation: none; }
+}
 .toolbar {
   display: flex;
   gap: 15px;
@@ -173,4 +181,3 @@
     padding: 9px 13px;
   }
 }
-

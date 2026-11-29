@@ -1,8 +1,8 @@
 :root {
   --sand-page: #f0e4d2;
-  --sand-surface: #f9f0e2;
+  --sand-surface: #fffdf9;
   --sand-field: #fff8ed;
-  --sand-border: #d8c7af;
+  --sand-border: #dfd3c2;
   --sand-text: #292219;
 }
 
@@ -10,6 +10,7 @@ body,
 .storefront {
   background: var(--sand-page);
   color: var(--sand-text);
+  font-family: "Nunito Sans", "Rubik", sans-serif;
 }
 
 html.category-route .storefront {
@@ -25,6 +26,19 @@ dialog,
   background: var(--sand-surface);
   border-color: var(--sand-border);
   color: var(--sand-text);
+}
+
+.storefront .card,
+.admin-product,
+.order-card {
+  box-shadow: 0 2px 10px #3a2a120b;
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.storefront .card:hover,
+.admin-product:hover,
+.order-card:hover {
+  box-shadow: 0 8px 22px #3a2a1215;
 }
 
 input,
@@ -50,7 +64,7 @@ button:not(.gold):not(.product-name):not(.photo-button),
 .photo-item,
 .cart-line img,
 .storefront .detail-quantity .quantity {
-  background: #eee1ce;
+  background: #f7f4ee;
 }
 
 .badge,
@@ -67,5 +81,19 @@ footer,
 .cart-line,
 .order-money {
   border-color: var(--sand-border);
+}
+
+#account-name-label:not([hidden]),
+#account-confirm-label:not([hidden]) {
+  animation: tab-content-enter 220ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #account-name-label:not([hidden]),
+  #account-confirm-label:not([hidden]) { animation: none; }
+  .showcase-card,
+  .storefront .card,
+  .admin-product,
+  .order-card { transition: none; }
 }
 

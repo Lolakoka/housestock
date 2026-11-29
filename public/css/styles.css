@@ -5,6 +5,36 @@ html {
   scroll-behavior: smooth;
   color-scheme: dark;
 }
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: page-leave 140ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-enter 260ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes page-leave {
+  to { opacity: 0; }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; }
+}
+
+@keyframes tab-content-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}
 body {
   margin: 0;
   background: #0a0a0c;
@@ -664,4 +694,3 @@ dialog::backdrop {
     scroll-behavior: auto;
   }
 }
-
