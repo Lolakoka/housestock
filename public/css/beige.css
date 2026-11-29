@@ -76,14 +76,16 @@ footer,
 
 button:not(:disabled):not(.product-name):is(:hover, :focus-visible),
 .button:is(:hover, :focus-visible),
-.showcase-card:is(:hover, :focus-visible) {
+.showcase-card,
+.storefront .card {
   animation: rgb-halo 2.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   button:not(:disabled):not(.product-name):is(:hover, :focus-visible),
   .button:is(:hover, :focus-visible),
-  .showcase-card:is(:hover, :focus-visible) {
+  .showcase-card,
+  .storefront .card {
     animation: none;
     box-shadow: -4px 0 12px #ed5e9b88, 4px 0 12px #44bfe888, 0 5px 14px #f6c94c77;
   }
