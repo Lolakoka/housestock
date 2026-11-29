@@ -69,7 +69,7 @@
 }
 
 #catalog .grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -85,7 +85,7 @@
 }
 
 #catalog .photo-button img {
-  height: 180px;
+  height: 240px;
   object-fit: contain;
 }
 
@@ -101,7 +101,7 @@
   margin: 6px 0 8px;
   font-size: 15px;
   line-height: 1.27;
-  font-weight: 500;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
@@ -234,7 +234,7 @@
 @media (max-width: 600px) {
   #catalog .section-title { margin-top: 34px; }
   #catalog .filters { grid-template-columns: 1fr; gap: 10px; }
-  #catalog .photo-button img { height: 150px; }
+  #catalog .photo-button img { height: 180px; }
   #catalog .card-body { padding: 10px; }
   #catalog .card h3 { font-size: 14px; }
   #catalog .price { font-size: 18px; }
@@ -247,4 +247,3 @@
 @media (prefers-reduced-motion: reduce) {
   #product-modal[open], #product-modal[open]::backdrop { animation: none; }
 }
-

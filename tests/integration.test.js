@@ -93,6 +93,9 @@ test("Health, authentication, CRUD, trusted pricing, idempotency, statuses and s
   assert.equal((await request("/api/products?inStock=true")).data.total, 1);
   await Product.collection.updateOne({ _id: cheaper._id }, { $set: { createdAt: new Date(Date.now() - 40 * 86400000) } });
   assert.equal((await request("/api/products?sort=old")).data.items[0]._id, String(cheaper._id));
+  const arrivals = await request("/api/products?category=%D0%9D%D0%BE%D0%B2%D0%B8%D0%BD%D0%BA%D0%B8");
+  assert.equal(arrivals.data.total, 1);
+  assert.equal(arrivals.data.items[0]._id, productId);
   assert.equal((await request("/api/products?sort%5B%24ne%5D=x")).status, 400);
   assert.equal((await request("/api/products?sort=unknown")).status, 400);
   await Product.deleteOne({ _id: cheaper._id });
@@ -287,4 +290,3 @@ test("Customer registration, sessions, password hashing and private order owners
   assert.equal((await request("/api/orders")).status, 401);
   cookie = adminCookie;
 });
-

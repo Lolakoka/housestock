@@ -141,7 +141,9 @@ async function createApp(config) {
         $regex: q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
         $options: "i",
       };
-    if (category) filter.category = category;
+    if (category === "Новинки")
+      filter.createdAt = { $gte: new Date(Date.now() - 30 * 86400000) };
+    else if (category) filter.category = category;
     if (inStock) filter.inStock = true;
     const order = sort === "price_asc" ? { price: 1, _id: 1 }
       : sort === "price_desc" ? { price: -1, _id: -1 }
@@ -392,4 +394,3 @@ if (require.main === module)
     process.exitCode = 1;
   });
 module.exports = { createApp };
-

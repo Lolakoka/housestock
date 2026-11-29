@@ -19,7 +19,8 @@ let page = 1,
   category = new URLSearchParams(location.search).get("category") || "",
   timer;
 if (category) {
-  $("#catalog-eyebrow").textContent = "Категорія HouseStock";
+  $("#catalog-eyebrow").textContent =
+    category === "Новинки" ? "Опубліковано за останні 30 днів" : "Категорія HouseStock";
   $("#catalog-title").textContent = category;
   $("#category-back").hidden = false;
   $("#search").placeholder = "Знайти в категорії «" + category + "»";
@@ -180,5 +181,4 @@ setupCheckout().catch((e) => {
   $("#catalog-message").textContent =
     "Оформлення поки недоступне: " + e.message;
 });
-
 
