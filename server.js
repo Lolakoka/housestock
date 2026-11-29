@@ -125,15 +125,12 @@ async function createApp(config) {
     res.json({ ok: true });
   });
   app.get("/api/products", async (req, res) => {
-    v.query(req.query, ["q", "category", "sort", "published", "inStock", "page"]);
+    v.query(req.query, ["q", "category", "sort", "inStock", "page"]);
     const q = v.str(req.query.q || "", "Пошук", 180);
     const category = v.str(req.query.category || "", "Категорія", 80);
     const sort = v.str(req.query.sort || "new", "Сортування", 20);
     if (!["new", "old", "price_asc", "price_desc"].includes(sort))
       v.fail("Невідоме сортування");
-    const published = v.str(req.query.published || "", "Дата публікації", 5);
-    if (published && !["day", "week", "month"].includes(published))
-      v.fail("Невідомий фільтр дати публікації");
     const inStock = v.str(req.query.inStock || "", "Наявність", 5);
     if (inStock && inStock !== "true") v.fail("Невідомий фільтр наявності");
     const page = Number(req.query.page || 1);
@@ -146,10 +143,6 @@ async function createApp(config) {
       };
     if (category) filter.category = category;
     if (inStock) filter.inStock = true;
-    if (published) {
-      const days = { day: 1, week: 7, month: 30 }[published];
-      filter.createdAt = { $gte: new Date(Date.now() - days * 86400000) };
-    }
     const order = sort === "price_asc" ? { price: 1, _id: 1 }
       : sort === "price_desc" ? { price: -1, _id: -1 }
       : sort === "old" ? { createdAt: 1, _id: 1 }

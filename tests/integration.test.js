@@ -93,9 +93,6 @@ test("Health, authentication, CRUD, trusted pricing, idempotency, statuses and s
   assert.equal((await request("/api/products?inStock=true")).data.total, 1);
   await Product.collection.updateOne({ _id: cheaper._id }, { $set: { createdAt: new Date(Date.now() - 40 * 86400000) } });
   assert.equal((await request("/api/products?sort=old")).data.items[0]._id, String(cheaper._id));
-  assert.equal((await request("/api/products?published=month")).data.total, 1);
-  assert.equal((await request("/api/products?published=invalid")).status, 400);
-  assert.equal((await request("/api/products?published%5B%24ne%5D=x")).status, 400);
   assert.equal((await request("/api/products?sort%5B%24ne%5D=x")).status, 400);
   assert.equal((await request("/api/products?sort=unknown")).status, 400);
   await Product.deleteOne({ _id: cheaper._id });

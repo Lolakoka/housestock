@@ -16,14 +16,21 @@ setupDialogs();
 setupCart();
 let page = 1,
   loadId = 0,
+  category = "",
   timer;
 function buy(p) {
   if (!p.inStock) return el("div", "unavailable", "Тимчасово недоступний для замовлення");
-  let qty = 1;
   const row = el("div", "buy-row");
-  const counter = quantity(1, (n) => (qty = n));
-  const b = button("До кошика", () => add(p, qty), "gold");
-  row.append(counter, b);
+  row.append(button("До кошика", () => add(p, 1), "gold"));
+  return row;
+}
+function detailBuy(p) {
+  if (!p.inStock) return el("div", "unavailable", "Тимчасово недоступний для замовлення");
+  let qty = 1;
+  const row = el("div", "detail-buy-row");
+  const picker = el("div", "detail-quantity");
+  picker.append(el("span", "", "Кількість для замовлення"), quantity(1, (n) => (qty = n)));
+  row.append(picker, button("Додати до кошика", () => add(p, qty), "gold"));
   return row;
 }
 async function detail(id) {
@@ -68,7 +75,7 @@ async function detail(id) {
         p.inStock ? "stock" : "stock out",
         p.inStock ? "У наявності" : "Немає в наявності",
       ),
-      buy(p),
+      detailBuy(p),
     );
     select(0);
     show("#product-modal");
@@ -85,10 +92,11 @@ function productCard(p) {
   if (p.imageCount > 1)
     photo.append(el("span", "badge", p.imageCount + " фото"));
   const body = el("div", "card-body");
+  const title = el("h3");
+  title.append(button(p.name, () => detail(p._id), "product-name"));
   body.append(
     el("div", "category", p.category),
-    el("h3", "", p.name),
-    ...(p.createdAt ? [el("time", "published-date", "Опубліковано " + new Intl.DateTimeFormat("uk-UA").format(new Date(p.createdAt)))] : []),
+    title,
     el("div", "price", money(p.price)),
     el(
       "div",
@@ -108,35 +116,18 @@ async function load() {
       "/products?" +
         new URLSearchParams({
           q: $("#search").value,
-          category: $("#category").value,
+          category,
           sort: $("#sort").value,
-          published: $("#published").value,
           inStock: $("#in-stock").checked ? "true" : "",
           page,
         }),
     );
     if (run !== loadId) return;
-    const category = $("#category").value;
-    $("#category").replaceChildren();
-    const all = el("option", "", "Усі категорії");
-    all.value = "";
-    $("#category").append(all);
-    for (const c of data.categories) {
-      const o = el("option", "", c);
-      o.value = c;
-      $("#category").append(o);
-    }
-    if (category && !data.categories.includes(category)) {
-      const o = el("option", "", category);
-      o.value = category;
-      $("#category").append(o);
-    }
-    $("#category").value = category;
     const categories = $("#category-list");
     categories.replaceChildren();
     for (const c of ["", ...data.categories]) {
       const tile = button(c || "Усі товари", () => {
-        $("#category").value = c;
+        category = c;
         page = 1;
         load();
       }, "catalog-category");
@@ -180,13 +171,7 @@ async function loadFeatured() {
 }
 document.querySelectorAll(".showcase-card").forEach((tile) => {
   tile.addEventListener("click", () => {
-    const category = tile.dataset.category;
-    if (![...$("#category").options].some((o) => o.value === category)) {
-      const option = el("option", "", category);
-      option.value = category;
-      $("#category").append(option);
-    }
-    $("#category").value = category;
+    category = tile.dataset.category;
     $("#search").value = "";
     page = 1;
     load();
@@ -199,11 +184,7 @@ $("#search").oninput = () => {
     load();
   }, 300);
 };
-$("#category").onchange = () => {
-  page = 1;
-  load();
-};
-$("#sort").onchange = $("#published").onchange = $("#in-stock").onchange = () => {
+$("#sort").onchange = $("#in-stock").onchange = () => {
   page = 1;
   load();
 };
