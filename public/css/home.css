@@ -269,6 +269,8 @@
   padding-block: 32px 54px;
 }
 
+html:not(.category-route) .storefront #catalog { display: none; }
+
 .storefront #catalog .section-title {
   margin-top: 0;
   min-height: 170px;

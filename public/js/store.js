@@ -175,7 +175,7 @@ $("#next").onclick = () => {
   page++;
   load();
 };
-load();
+if (location.pathname === "/catalog" || category) load();
 setupCheckout().catch((e) => {
   $("#checkout-open").disabled = true;
   $("#catalog-message").textContent =
