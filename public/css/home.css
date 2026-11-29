@@ -1,11 +1,3 @@
-@font-face {
-  font-family: "Apropal";
-  src: url("/assets/Apropal-Bold.woff") format("woff");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
 .storefront {
   background: #f7f4ef;
   color: #171717;
@@ -59,8 +51,8 @@
   display: inline;
   color: #fff;
   font-size: 23px;
-  font-family: "Apropal", "Nunito", sans-serif;
-  font-weight: 700;
+  font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
+  font-weight: 900;
   letter-spacing: .015em;
   word-spacing: .15em;
 }
@@ -346,8 +338,8 @@
 .storefront footer .logo {
   color: #fff;
   font-size: 20px;
-  font-family: "Apropal", "Nunito", sans-serif;
-  font-weight: 700;
+  font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
+  font-weight: 900;
   letter-spacing: .015em;
   word-spacing: .15em;
   white-space: nowrap;
