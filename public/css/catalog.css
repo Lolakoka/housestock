@@ -149,18 +149,28 @@
 }
 
 #catalog .buy-row {
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  gap: 6px;
   margin-top: auto;
   padding-top: 12px;
 }
 
 #catalog .buy-row > .gold {
-  min-width: 100%;
+  min-width: 0;
+  padding-inline: 8px;
+  font-size: 13px;
 }
 
 #catalog .quantity {
-  width: 100%;
-  justify-content: space-between;
+  flex: 0 0 auto;
+}
+
+#catalog .quantity button {
+  padding-inline: 7px;
+}
+
+#catalog .quantity output {
+  min-width: 18px;
 }
 
 #catalog .empty {
@@ -189,5 +199,7 @@
   #catalog .card h3 { font-size: 14px; }
   #catalog .price { font-size: 18px; }
   #catalog .buy-row { flex-direction: column; }
+  #catalog .quantity { width: 100%; justify-content: space-between; }
+  #catalog .buy-row > .gold { width: 100%; }
 }
 
