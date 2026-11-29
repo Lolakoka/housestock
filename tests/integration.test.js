@@ -81,6 +81,19 @@ test("Health, authentication, CRUD, trusted pricing, idempotency, statuses and s
   assert.equal(catalog.status, 200);
   assert.equal(catalog.data.items[0].imageCount, 2);
   assert.equal(catalog.data.items[0].images.length, 1);
+  const cheaper = await Product.create({
+    name: "Дешевший товар",
+    category: "Інше",
+    price: 99,
+    inStock: false,
+    images: [fixture],
+  });
+  assert.equal((await request("/api/products?sort=price_asc")).data.items[0]._id, String(cheaper._id));
+  assert.equal((await request("/api/products?sort=price_desc")).data.items[0]._id, productId);
+  assert.equal((await request("/api/products?inStock=true")).data.total, 1);
+  assert.equal((await request("/api/products?sort%5B%24ne%5D=x")).status, 400);
+  assert.equal((await request("/api/products?sort=unknown")).status, 400);
+  await Product.deleteOne({ _id: cheaper._id });
   assert.equal((await request("/api/products?q=%5B")).status, 200);
   assert.equal((await request("/api/products?q=x&q=y")).status, 400);
   assert.equal((await request("/api/products?%24where=1")).status, 400);

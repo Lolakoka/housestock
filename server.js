@@ -125,9 +125,14 @@ async function createApp(config) {
     res.json({ ok: true });
   });
   app.get("/api/products", async (req, res) => {
-    v.query(req.query, ["q", "category", "page"]);
+    v.query(req.query, ["q", "category", "sort", "inStock", "page"]);
     const q = v.str(req.query.q || "", "Пошук", 180);
     const category = v.str(req.query.category || "", "Категорія", 80);
+    const sort = v.str(req.query.sort || "new", "Сортування", 20);
+    if (!["new", "price_asc", "price_desc"].includes(sort))
+      v.fail("Невідоме сортування");
+    const inStock = v.str(req.query.inStock || "", "Наявність", 5);
+    if (inStock && inStock !== "true") v.fail("Невідомий фільтр наявності");
     const page = Number(req.query.page || 1);
     v.num(page, "Сторінка", 1, 100000, true);
     const filter = {};
@@ -137,9 +142,13 @@ async function createApp(config) {
         $options: "i",
       };
     if (category) filter.category = category;
+    if (inStock) filter.inStock = true;
+    const order = sort === "price_asc" ? { price: 1, _id: 1 }
+      : sort === "price_desc" ? { price: -1, _id: -1 }
+      : { createdAt: -1, _id: -1 };
     const [items, total, categories] = await Promise.all([
       Product.find(filter)
-        .sort({ createdAt: -1 })
+        .sort(order)
         .skip((page - 1) * 24)
         .limit(24)
         .select({ description: 0, images: { $slice: 1 } })

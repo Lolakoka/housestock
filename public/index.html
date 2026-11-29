@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/light.css" />
     <link rel="stylesheet" href="/css/unslop.css" />
+    <link rel="stylesheet" href="/css/catalog.css" />
     <script type="module" src="/js/store.js"></script>
     <script type="module" src="/js/account.js"></script>
   </head>
@@ -50,24 +51,39 @@
           </div>
           <span id="result-count" class="muted"></span>
         </div>
+        <div id="category-list" class="catalog-categories" role="group" aria-label="Категорії товарів"></div>
         <div class="filters">
           <label class="search"
-            >Пошук<input
+            >Пошук товарів<input
               id="search"
               type="search"
-              placeholder="Що шукаємо для оселі?"
+              placeholder="Знайти товар у HouseStock"
               maxlength="180" /></label
-          ><label
+          ><label class="category-select"
             >Категорія<select id="category">
               <option value="">Усі категорії</option>
             </select></label
+          ><label class="sort-select"
+            >Сортування<select id="sort">
+              <option value="new">Спочатку нові</option>
+              <option value="price_asc">Дешевші</option>
+              <option value="price_desc">Дорожчі</option>
+            </select></label
           >
         </div>
-        <p id="catalog-message" role="status"></p>
-        <div id="products" class="grid"></div>
-        <div class="pager">
-          <button id="prev">Назад</button><span id="page-label"></span
-          ><button id="next">Далі</button>
+        <div class="catalog-workspace">
+          <aside class="catalog-sidebar" aria-label="Фільтри товарів">
+            <h3>Фільтри</h3>
+            <label class="stock-filter"><input id="in-stock" type="checkbox" /> Лише в наявності</label>
+          </aside>
+          <div class="catalog-results">
+            <p id="catalog-message" role="status"></p>
+            <div id="products" class="grid"></div>
+            <div class="pager">
+              <button id="prev">Назад</button><span id="page-label"></span
+              ><button id="next">Далі</button>
+            </div>
+          </div>
         </div>
       </section>
       <section class="info-strip">
@@ -308,4 +324,5 @@
     <div id="toast" role="status" class="toast" hidden></div>
   </body>
 </html>
+
 

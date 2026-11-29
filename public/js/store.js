@@ -84,6 +84,8 @@ async function load() {
         new URLSearchParams({
           q: $("#search").value,
           category: $("#category").value,
+          sort: $("#sort").value,
+          inStock: $("#in-stock").checked ? "true" : "",
           page,
         }),
     );
@@ -99,6 +101,17 @@ async function load() {
       $("#category").append(o);
     }
     $("#category").value = category;
+    const categories = $("#category-list");
+    categories.replaceChildren();
+    for (const c of ["", ...data.categories]) {
+      const tile = button(c || "Усі товари", () => {
+        $("#category").value = c;
+        page = 1;
+        load();
+      }, "catalog-category");
+      tile.setAttribute("aria-pressed", String(c === category));
+      categories.append(tile);
+    }
     const root = $("#products");
     root.replaceChildren();
     for (const p of data.items) {
@@ -154,6 +167,10 @@ $("#category").onchange = () => {
   page = 1;
   load();
 };
+$("#sort").onchange = $("#in-stock").onchange = () => {
+  page = 1;
+  load();
+};
 $("#prev").onclick = () => {
   page--;
   load();
@@ -168,4 +185,5 @@ setupCheckout().catch((e) => {
   $("#catalog-message").textContent =
     "Оформлення поки недоступне: " + e.message;
 });
+
 
