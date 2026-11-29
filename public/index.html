@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#161616" />
     <title>HouseStock — речі для вашої оселі</title>
+    <script src="/js/route.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet" />
@@ -23,8 +24,7 @@
         <span class="brand-name">HOUSE STOCK</span>
       </a>
       <nav>
-        <a href="#catalog">Каталог</a>
-        <a href="#new-arrivals">Новинки</a>
+        <a href="/catalog">Каталог</a>
         <a href="#contacts">Контакти</a>
         <button id="account-open" type="button">Увійти</button>
         <a class="search-shortcut" href="#catalog" aria-label="Пошук товарів">
@@ -40,39 +40,34 @@
       <section class="hero">
         <div class="hero-copy">
           <h1>Товари для<br /><em>дому</em></h1>
-          <a class="button gold" href="#catalog">До каталогу</a>
+          <a class="button gold" href="/catalog">До каталогу</a>
         </div>
       </section>
       <section id="categories" class="home-categories">
         <h2>Категорії</h2>
         <div class="showcase-grid">
-          <a class="showcase-card" href="#catalog" data-category="Кухня"><span class="showcase-photo kitchen" aria-hidden="true"></span><span>Кухня</span></a>
-          <a class="showcase-card" href="#catalog" data-category="Ванна"><span class="showcase-photo bath" aria-hidden="true"></span><span>Ванна</span></a>
-          <a class="showcase-card" href="#catalog" data-category="Зберігання"><span class="showcase-photo storage" aria-hidden="true"></span><span>Зберігання</span></a>
-          <a class="showcase-card" href="#catalog" data-category="Сад"><span class="showcase-photo garden" aria-hidden="true"></span><span>Сад</span></a>
+          <a class="showcase-card" href="/catalog?category=Кухня"><span class="showcase-photo kitchen" aria-hidden="true"></span><span>Кухня</span></a>
+          <a class="showcase-card" href="/catalog?category=Ванна"><span class="showcase-photo bath" aria-hidden="true"></span><span>Ванна</span></a>
+          <a class="showcase-card" href="/catalog?category=Зберігання"><span class="showcase-photo storage" aria-hidden="true"></span><span>Зберігання</span></a>
+          <a class="showcase-card" href="/catalog?category=Сад"><span class="showcase-photo garden" aria-hidden="true"></span><span>Сад</span></a>
         </div>
-      </section>
-      <section id="new-arrivals" class="new-arrivals">
-        <h2>Новинки</h2>
-        <div id="featured-products" class="grid" aria-live="polite">Завантажуємо товари…</div>
-        <a class="button gold all-products" href="#catalog">Усі товари</a>
       </section>
       <section class="home-promo">
         <div class="promo-copy">
           <h2>Речі, з якими<br /><em>добре вдома</em></h2>
           <p>Для щоденних справ і затишних вечорів.</p>
-          <a class="button gold" href="#catalog">Переглянути товари</a>
+          <a class="button gold" href="/catalog">Переглянути товари</a>
         </div>
       </section>
       <section id="catalog">
         <div class="section-title">
           <div>
-            <p class="eyebrow">Каталог HouseStock</p>
-            <h2>Усі товари</h2>
+            <a id="category-back" class="category-back" href="/catalog" hidden>← Усі товари</a>
+            <p id="catalog-eyebrow" class="eyebrow">Каталог HouseStock</p>
+            <h2 id="catalog-title">Усі товари</h2>
           </div>
           <span id="result-count" class="muted"></span>
         </div>
-        <div id="category-list" class="catalog-categories" role="group" aria-label="Категорії товарів"></div>
         <div class="filters">
           <label class="search"
             >Пошук товарів<input
@@ -121,8 +116,7 @@
     </main>
     <footer id="contacts">
       <a class="logo" href="/">HOUSE STOCK</a>
-      <a href="#catalog">Каталог</a>
-      <a href="#new-arrivals">Новинки</a>
+      <a href="/catalog">Каталог</a>
       <span>Контакти продавця доступні під час оформлення замовлення</span>
       <a href="/admin.html">Для продавця</a>
     </footer>

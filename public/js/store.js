@@ -16,8 +16,17 @@ setupDialogs();
 setupCart();
 let page = 1,
   loadId = 0,
-  category = "",
+  category = new URLSearchParams(location.search).get("category") || "",
   timer;
+if (category) {
+  $("#catalog-eyebrow").textContent = "Категорія HouseStock";
+  $("#catalog-title").textContent = category;
+  $("#category-back").hidden = false;
+  $("#search").placeholder = "Знайти в категорії «" + category + "»";
+  document.title = category + " — HouseStock";
+} else if (location.pathname === "/catalog") {
+  document.title = "Каталог — HouseStock";
+}
 function buy(p) {
   if (!p.inStock) return el("div", "unavailable", "Тимчасово недоступний для замовлення");
   const row = el("div", "buy-row");
@@ -123,17 +132,6 @@ async function load() {
         }),
     );
     if (run !== loadId) return;
-    const categories = $("#category-list");
-    categories.replaceChildren();
-    for (const c of ["", ...data.categories]) {
-      const tile = button(c || "Усі товари", () => {
-        category = c;
-        page = 1;
-        load();
-      }, "catalog-category");
-      tile.setAttribute("aria-pressed", String(c === category));
-      categories.append(tile);
-    }
     const root = $("#products");
     root.replaceChildren();
     for (const p of data.items) root.append(productCard(p));
@@ -157,26 +155,6 @@ async function load() {
     if (run === loadId) $("#catalog-message").textContent = e.message;
   }
 }
-async function loadFeatured() {
-  const featured = $("#featured-products");
-  try {
-    const data = await api("/products?page=1");
-    featured.replaceChildren();
-    if (data.items.length)
-      for (const p of data.items.slice(0, 4)) featured.append(productCard(p));
-    else featured.textContent = "Нові товари скоро з’являться.";
-  } catch (e) {
-    featured.textContent = e.message;
-  }
-}
-document.querySelectorAll(".showcase-card").forEach((tile) => {
-  tile.addEventListener("click", () => {
-    category = tile.dataset.category;
-    $("#search").value = "";
-    page = 1;
-    load();
-  });
-});
 $("#search").oninput = () => {
   clearTimeout(timer);
   timer = setTimeout(() => {
@@ -197,7 +175,6 @@ $("#next").onclick = () => {
   load();
 };
 load();
-loadFeatured();
 setupCheckout().catch((e) => {
   $("#checkout-open").disabled = true;
   $("#catalog-message").textContent =

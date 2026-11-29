@@ -328,6 +328,9 @@ async function createApp(config) {
   app.use("/api", (req, res) =>
     res.status(404).json({ error: "Маршрут не знайдено" }),
   );
+  app.get("/catalog", (req, res) =>
+    res.sendFile(path.join(__dirname, "public", "index.html")),
+  );
   app.use(
     express.static(path.join(__dirname, "public"), {
       dotfiles: "deny",
