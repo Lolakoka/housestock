@@ -61,7 +61,8 @@
   font-size: 23px;
   font-family: "Apropal", "Nunito", sans-serif;
   font-weight: 700;
-  letter-spacing: -.035em;
+  letter-spacing: .015em;
+  word-spacing: .15em;
 }
 
 .storefront .header nav {
@@ -347,6 +348,8 @@
   font-size: 20px;
   font-family: "Apropal", "Nunito", sans-serif;
   font-weight: 700;
+  letter-spacing: .015em;
+  word-spacing: .15em;
   white-space: nowrap;
 }
 
