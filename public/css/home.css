@@ -48,7 +48,10 @@
 }
 
 .storefront .header .brand-name {
-  display: inline;
+  display: inline-block !important;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed;
+  flex-shrink: 0;
   color: #fff;
   font-size: 23px;
   font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
