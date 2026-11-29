@@ -20,6 +20,8 @@ let page = 1,
   category = new URLSearchParams(location.search).get("category") || "",
   timer;
 if (category) {
+  const categoryVisual = { "Кухня": "kitchen", "Ванна": "bath", "Зберігання": "storage", "Сад": "garden" }[category];
+  if (categoryVisual) $("#catalog").classList.add("catalog-" + categoryVisual);
   $("#catalog-eyebrow").textContent =
     category === "Новинки" ? "Опубліковано за останні 30 днів" : "Категорія HouseStock";
   $("#catalog-title").textContent = category;
