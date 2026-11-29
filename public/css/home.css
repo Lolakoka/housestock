@@ -373,19 +373,14 @@ html.category-route .storefront #catalog {
 
 .storefront footer a:hover { color: #ffd21a; }
 
-@keyframes section-enter {
-  from { opacity: 0; transform: translateY(10px); }
+@keyframes text-enter {
+  from { opacity: .25; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .storefront .reveal-visible {
-  animation: section-enter 480ms cubic-bezier(.22, 1, .36, 1) both;
+  animation: text-enter 650ms cubic-bezier(.22, 1, .36, 1) both;
 }
-
-.storefront .showcase-card:nth-child(2).reveal-visible { animation-delay: 50ms; }
-.storefront .showcase-card:nth-child(3).reveal-visible { animation-delay: 100ms; }
-.storefront .showcase-card:nth-child(4).reveal-visible { animation-delay: 150ms; }
-.storefront .showcase-card:nth-child(5).reveal-visible { animation-delay: 200ms; }
 
 @media (max-width: 900px) {
   .storefront .header nav { gap: 14px; }
@@ -431,3 +426,4 @@ html.category-route .storefront #catalog {
   .showcase-card { transition: none; }
   .storefront .reveal-visible { animation: none; }
 }
+
