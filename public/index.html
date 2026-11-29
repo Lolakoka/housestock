@@ -3,51 +3,69 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#fbfaf7" />
+    <meta name="theme-color" content="#161616" />
     <title>HouseStock — речі для вашої оселі</title>
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/light.css" />
     <link rel="stylesheet" href="/css/unslop.css" />
     <link rel="stylesheet" href="/css/catalog.css" />
+    <link rel="stylesheet" href="/css/home.css" />
     <script type="module" src="/js/store.js"></script>
     <script type="module" src="/js/account.js"></script>
   </head>
-  <body>
+  <body class="storefront">
     <header class="header">
-      <a class="logo" href="/">HouseStock<span>ДІМ І ЗАТИШОК</span></a>
+      <a class="logo" href="/" aria-label="HouseStock — головна">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14 16 3l13 11v15H3z" /></svg>
+        <span class="brand-name">HOUSE STOCK</span>
+      </a>
       <nav>
+        <a href="#catalog">Каталог</a>
+        <a href="#new-arrivals">Новинки</a>
+        <a href="#contacts">Контакти</a>
         <button id="account-open" type="button">Увійти</button>
-        <a href="#catalog">Каталог</a
-        ><button id="cart-open" class="gold">
-          Кошик <span id="cart-count">0</span>
+        <a class="search-shortcut" href="#catalog" aria-label="Пошук товарів">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        </a>
+        <button id="cart-open" class="cart-shortcut" type="button" aria-label="Кошик">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1 14H5L4 7Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>
+          <span id="cart-count">0</span>
         </button>
       </nav>
     </header>
     <main>
       <section class="hero">
-        <div>
-          <p class="eyebrow">Речі для дому</p>
-          <h1>Затишок складається<br />з <em>простих речей</em></h1>
-          <p class="muted">
-            Обирайте деталі для дому, які хочеться бачити щодня.
-          </p>
-          <a class="button gold" href="#catalog">Переглянути каталог</a>
-          <p class="benefits">Доставка Новою Поштою та Укрпоштою по Україні</p>
+        <div class="hero-copy">
+          <h1>Товари для<br /><em>дому</em></h1>
+          <a class="button gold" href="#catalog">До каталогу</a>
         </div>
-        <div class="hero-room">
-          <img
-            src="/assets/cozy-room.svg"
-            alt="Затишний куточок із м’яким кріслом, столиком і рослиною"
-            width="600"
-            height="520"
-          />
+      </section>
+      <section id="categories" class="home-categories">
+        <h2>Категорії</h2>
+        <div class="showcase-grid">
+          <a class="showcase-card" href="#catalog" data-category="Кухня"><span class="showcase-photo kitchen" aria-hidden="true"></span><span>Кухня</span></a>
+          <a class="showcase-card" href="#catalog" data-category="Ванна"><span class="showcase-photo bath" aria-hidden="true"></span><span>Ванна</span></a>
+          <a class="showcase-card" href="#catalog" data-category="Зберігання"><span class="showcase-photo storage" aria-hidden="true"></span><span>Зберігання</span></a>
+          <a class="showcase-card" href="#catalog" data-category="Сад"><span class="showcase-photo garden" aria-hidden="true"></span><span>Сад</span></a>
+        </div>
+      </section>
+      <section id="new-arrivals" class="new-arrivals">
+        <h2>Новинки</h2>
+        <div id="featured-products" class="grid" aria-live="polite">Завантажуємо товари…</div>
+        <a class="button gold all-products" href="#catalog">Усі товари</a>
+      </section>
+      <section class="home-promo">
+        <div class="promo-copy">
+          <h2>Речі, з якими<br /><em>добре вдома</em></h2>
+          <p>Для щоденних справ і затишних вечорів.</p>
+          <a class="button gold" href="#catalog">Переглянути товари</a>
         </div>
       </section>
       <section id="catalog">
         <div class="section-title">
           <div>
             <p class="eyebrow">Каталог HouseStock</p>
-            <h2>Для вашої оселі</h2>
+            <h2>Усі товари</h2>
           </div>
           <span id="result-count" class="muted"></span>
         </div>
@@ -101,10 +119,12 @@
         </div>
       </section>
     </main>
-    <footer>
-      <a class="logo" href="/">HouseStock</a
-      ><span>Речі, з якими затишно вдома.</span
-      ><a href="/admin.html">Для продавця</a>
+    <footer id="contacts">
+      <a class="logo" href="/">HOUSE STOCK</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#new-arrivals">Новинки</a>
+      <span>Контакти продавця доступні під час оформлення замовлення</span>
+      <a href="/admin.html">Для продавця</a>
     </footer>
     <dialog id="account-modal">
       <div class="dialog-head">
