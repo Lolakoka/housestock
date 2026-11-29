@@ -293,8 +293,8 @@
 .showcase-photo.kitchen { background-image: url('/assets/category-kitchen-v2.jpg'); }
 .showcase-photo.bath { background-image: url('/assets/category-bath-v2.jpg'); }
 .showcase-photo.storage { background-image: url('/assets/category-storage-v2.jpg'); }
-.showcase-photo.garden { background-image: url('/assets/category-garden-v2.jpg'); }
-.showcase-photo.arrivals { background-image: url('/assets/category-arrivals-v2.jpg'); }
+.showcase-photo.garden { background-image: url('/assets/category-garden-v3.jpg'); }
+.showcase-photo.arrivals { background-image: url('/assets/category-arrivals-v3.jpg'); }
 
 .showcase-brand {
   position: absolute;
@@ -310,6 +310,9 @@
   line-height: 1.2;
   box-shadow: 0 2px 8px #20170d18;
 }
+
+.showcase-brand.brand-parkside { background: #1e4d32; color: #fff; }
+.showcase-brand strong { color: #1e4d32; }
 
 .home-promo {
   display: flex;
@@ -346,14 +349,14 @@ html:not(.category-route) .storefront #catalog { display: none; }
   min-height: 170px;
   padding: 28px 34px;
   border-radius: 12px;
-  background: linear-gradient(90deg, #171717f5 0%, #242019db 56%, #2c2116a8 100%), var(--category-photo, url('/assets/category-arrivals-v2.jpg')) center / cover;
+  background: linear-gradient(90deg, #171717f5 0%, #242019db 56%, #2c2116a8 100%), var(--category-photo, url('/assets/category-arrivals-v3.jpg')) center / cover;
   color: #fff;
 }
 
 #catalog.catalog-kitchen { --category-photo: url('/assets/category-kitchen-v2.jpg'); }
 #catalog.catalog-bath { --category-photo: url('/assets/category-bath-v2.jpg'); }
 #catalog.catalog-storage { --category-photo: url('/assets/category-storage-v2.jpg'); }
-#catalog.catalog-garden { --category-photo: url('/assets/category-garden-v2.jpg'); }
+#catalog.catalog-garden { --category-photo: url('/assets/category-garden-v3.jpg'); }
 
 .storefront #catalog .section-title h2 {
   color: #fff;
