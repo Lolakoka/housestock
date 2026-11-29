@@ -92,7 +92,9 @@ export function renderCart() {
     );
   for (const item of cart) {
     const row = el("div", "cart-line");
-    const icon = el("div", "muted", "HS");
+    const icon = el("div", "cart-item-symbol");
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = '<svg viewBox="0 0 32 32"><path d="M3.5 14.5 16 4l12.5 10.5V28h-25Z"/><path d="M10.5 28V18h11v10M10.5 23h11"/></svg>';
     const body = el("div");
     body.append(el("h3", "", item.name));
     if (item.inStock === false) body.append(el("p", "stock out", "Немає в наявності — видаліть товар із кошика"));
@@ -130,3 +132,4 @@ export function setupCart() {
     await verifyCart();
   });
 }
+

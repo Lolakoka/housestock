@@ -52,7 +52,8 @@
   height: 32px;
   fill: none;
   stroke: #ffd21a;
-  stroke-width: 2.4;
+  stroke-width: 2.2;
+  stroke-linecap: round;
   stroke-linejoin: round;
 }
 
@@ -128,8 +129,12 @@
 .search-shortcut,
 .cart-shortcut {
   position: relative;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
   align-items: center;
   justify-content: center;
+  border-radius: 10px;
 }
 
 .search-shortcut svg,
@@ -143,6 +148,9 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+.storefront .search-shortcut:hover,
+.storefront #cart-open:hover { color: #ffd21a; }
 
 .storefront #cart-count {
   position: absolute;
@@ -383,6 +391,36 @@ html.category-route .storefront #catalog {
 
 .storefront .info-strip h3 { color: #fff; }
 .storefront .info-strip p { color: #d7d7d7; }
+.storefront .info-strip svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: #ffd21a;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.storefront .info-strip h3 { margin: 12px 0 8px; }
+
+.storefront .cart-item-symbol {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border: 1px solid var(--sand-border);
+  border-radius: 10px;
+  background: var(--sand-field);
+}
+.storefront .cart-item-symbol svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: #a77b13;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .storefront footer {
   min-height: 80px;
@@ -394,6 +432,9 @@ html.category-route .storefront #catalog {
 }
 
 .storefront footer .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   color: #fff;
   font-size: 20px;
   font-family: "Rubik", "Trebuchet MS", sans-serif;
@@ -401,6 +442,15 @@ html.category-route .storefront #catalog {
   letter-spacing: .015em;
   word-spacing: .15em;
   white-space: nowrap;
+}
+.storefront footer .logo svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #ffd21a;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .storefront footer a:hover { color: #ffd21a; }
@@ -471,6 +521,7 @@ html.category-route .storefront #catalog {
   .showcase-photo { height: 190px; }
   .showcase-card { font-size: 16px; }
   .showcase-card > span:last-child { padding: 10px 12px 12px; }
+  .storefront .cart-item-symbol { width: 48px; height: 48px; }
   .home-promo { min-height: 320px; padding: 28px 20px; background-position: 58% center; }
   .home-promo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #111e, #1115); }
   .home-promo { position: relative; }
