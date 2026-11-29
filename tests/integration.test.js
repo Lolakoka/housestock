@@ -1,7 +1,7 @@
 const { test, before, after } = require("node:test");
 const assert = require("node:assert/strict");
 const mongoose = require("mongoose");
-const { MongoMemoryServer } = require("mongodb-memory-server");
+const { MongoMemoryReplSet } = require("mongodb-memory-server");
 const { createApp } = require("../server");
 const { Settings, Counter, Order, Product, User } = require("../models");
 const { randomUUID } = require("node:crypto");
@@ -25,7 +25,7 @@ async function request(path, method = "GET", body, extra = {}) {
   return { status: r.status, data: await r.json(), headers: r.headers };
 }
 before(async () => {
-  db = await MongoMemoryServer.create();
+  db = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
   await mongoose.connect(db.getUri());
   await Promise.all([Order.init(), Product.init(), User.init()]);
   await Settings.create({
@@ -72,8 +72,10 @@ test("Health, authentication, CRUD, trusted pricing, idempotency, statuses and s
     category: "Свет",
     price: 299.99,
     inStock: true,
+    stockQuantity: 7,
     images: [fixture, fixture],
   };
+  assert.equal((await request("/api/products", "POST", { ...product, stockQuantity: -1 })).status, 400);
   const created = await request("/api/products", "POST", product);
   assert.equal(created.status, 201);
   productId = created.data._id;
@@ -81,6 +83,9 @@ test("Health, authentication, CRUD, trusted pricing, idempotency, statuses and s
   assert.equal(catalog.status, 200);
   assert.equal(catalog.data.items[0].imageCount, 2);
   assert.equal(catalog.data.items[0].images.length, 1);
+  await Product.collection.updateOne({ _id: new mongoose.Types.ObjectId(productId) }, { $unset: { stockQuantity: 1 } });
+  assert.equal((await request("/api/products?inStock=true")).data.total, 1);
+  assert.equal((await request("/api/products/" + productId, "PUT", product)).status, 200);
   const cheaper = await Product.create({
     name: "Дешевший товар",
     category: "Інше",
@@ -124,6 +129,9 @@ test("Health, authentication, CRUD, trusted pricing, idempotency, statuses and s
     },
     paymentMethod: "cod",
   };
+  assert.equal((await request("/api/orders", "POST", {
+    ...order, requestKey: randomUUID(), items: [{ productId, qty: 8 }],
+  })).status, 409);
   assert.equal(
     (await request("/api/orders", "POST", { ...order, totalAmount: 1 })).status,
     400,
@@ -134,6 +142,7 @@ test("Health, authentication, CRUD, trusted pricing, idempotency, statuses and s
   assert.equal(result.data.totalAmount, 899.97);
   assert.equal(result.data.prepaymentAmount, 200);
   assert.equal(result.data.codAmount, 699.97);
+  assert.equal((await Product.findById(productId).lean()).stockQuantity, 4);
   assert.equal(
     (await request("/api/orders", "POST", order)).data.number,
     "HS-1001",
@@ -144,8 +153,15 @@ test("Health, authentication, CRUD, trusted pricing, idempotency, statuses and s
     request("/api/orders", "POST", concurrent),
     request("/api/orders", "POST", concurrent),
   ]);
-  assert.equal(results[0].data.number, results[1].data.number);
+  assert.equal(results[0].data.number, results[1].data.number, JSON.stringify(results.map(({ status, data }) => ({ status, data }))));
   assert.equal(await Order.countDocuments(), 2);
+  assert.equal((await Product.findById(productId).lean()).stockQuantity, 1);
+  const lastUnit = await Promise.all([0, 1].map(() => request("/api/orders", "POST", {
+    ...order, requestKey: randomUUID(), items: [{ productId, qty: 1 }],
+  })));
+  assert.deepEqual(lastUnit.map((r) => r.status).sort(), [201, 409]);
+  assert.equal((await Product.findById(productId).lean()).stockQuantity, 0);
+  assert.equal((await request("/api/products?inStock=true")).data.total, 0);
   const list = await request("/api/orders?q=HS-1001");
   assert.equal(list.data.items.length, 1);
   const id = list.data.items[0]._id;
@@ -153,6 +169,11 @@ test("Health, authentication, CRUD, trusted pricing, idempotency, statuses and s
     (await request("/api/orders/" + id, "PATCH", { status: "paid" })).status,
     200,
   );
+  assert.equal((await request("/api/orders/" + id, "PATCH", { status: "cancelled" })).status, 200);
+  assert.equal((await Product.findById(productId).lean()).stockQuantity, 3);
+  assert.equal((await request("/api/orders/" + id, "PATCH", { status: "cancelled" })).status, 200);
+  assert.equal((await Product.findById(productId).lean()).stockQuantity, 3);
+  assert.equal((await request("/api/orders/" + id, "PATCH", { status: "paid" })).status, 409);
   assert.equal(
     (
       await request("/api/products/" + productId, "PUT", {

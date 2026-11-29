@@ -144,7 +144,10 @@ async function createApp(config) {
     if (category === "Новинки")
       filter.createdAt = { $gte: new Date(Date.now() - 30 * 86400000) };
     else if (category) filter.category = category;
-    if (inStock) filter.inStock = true;
+    if (inStock) {
+      filter.inStock = true;
+      filter.$or = [{ stockQuantity: { $gt: 0 } }, { stockQuantity: { $exists: false } }];
+    }
     const order = sort === "price_asc" ? { price: 1, _id: 1 }
       : sort === "price_desc" ? { price: -1, _id: -1 }
       : sort === "old" ? { createdAt: 1, _id: 1 }
@@ -232,50 +235,74 @@ async function createApp(config) {
       const settings = await Settings.findById("store").lean();
       if (!settings?.cardNumber || !settings.recipient || !settings.phone)
         v.fail("Магазин ще не налаштував оплату. Зв’яжіться з продавцем.", 503);
-      const products = await Product.find({
-        _id: { $in: data.items.map((i) => i.productId) },
-      }).lean();
-      const items = data.items.map((i) => {
-        const p = products.find((p) => String(p._id) === i.productId);
-        if (!p || !p.inStock)
-          v.fail("Товар видалено або його немає в наявності", 409);
-        return { ...i, name: p.name, price: p.price };
-      });
       if (data.delivery.service === "np" && !data.delivery.manual) {
         const ws = await np.warehouses(data.delivery.cityRef);
         const w = ws.find((w) => w.ref === data.delivery.warehouseRef);
         if (!w) v.fail("Відділення не належить вибраному місту");
         data.delivery.warehouse = w.name;
       }
-      const counter = await Counter.findOneAndUpdate(
-        { _id: "orders" },
-        { $inc: { seq: 1 } },
-        { new: true },
-      );
       const paymentDetails = Object.fromEntries(
         ["cardNumber", "recipient", "phone", "telegram", "viber", "hint"].map(
           (k) => [k, settings[k]],
         ),
       );
+      const session = await mongoose.startSession();
       try {
-        const order = await Order.create({
-          ...data,
-          userId,
-          items,
-          number: "HS-" + counter.seq,
-          fingerprint,
-          ...amounts(items, data.paymentMethod, settings.codPrepayment),
-          paymentDetails,
-          status: "pending",
+        let order;
+        let created = false;
+        await session.withTransaction(async () => {
+          const repeated = await Order.findOne({ requestKey: data.requestKey }).session(session).lean();
+          if (repeated) {
+            if (repeated.fingerprint !== fingerprint)
+              v.fail("Ключ уже використано для іншого замовлення", 409);
+            order = repeated;
+            return;
+          }
+          const products = await Product.find({
+            _id: { $in: data.items.map((i) => i.productId) },
+          }).session(session).lean();
+          const items = data.items.map((i) => {
+            const p = products.find((p) => String(p._id) === i.productId);
+            if (!p || !p.inStock || (p.stockQuantity ?? 99) < i.qty)
+              v.fail("Товару немає в наявності у вибраній кількості", 409);
+            return { ...i, name: p.name, price: p.price };
+          });
+          for (const item of items) {
+            const reserved = await Product.updateOne(
+              { _id: item.productId, inStock: true,
+                $or: [{ stockQuantity: { $gte: item.qty } }, { stockQuantity: { $exists: false } }] },
+              [{ $set: { stockQuantity: { $subtract: [{ $ifNull: ["$stockQuantity", 99] }, item.qty] } } }],
+              { session },
+            );
+            if (reserved.modifiedCount !== 1)
+              v.fail("Товару немає в наявності у вибраній кількості", 409);
+          }
+          const counter = await Counter.findOneAndUpdate(
+            { _id: "orders" }, { $inc: { seq: 1 } }, { new: true, session },
+          );
+          [order] = await Order.create([{
+            ...data,
+            userId,
+            items,
+            number: "HS-" + counter.seq,
+            fingerprint,
+            ...amounts(items, data.paymentMethod, settings.codPrepayment),
+            paymentDetails,
+            stockReserved: true,
+            status: "pending",
+          }], { session });
+          created = true;
         });
-        res.status(201).json(paymentResponse(order));
+        res.status(created ? 201 : 200).json(paymentResponse(order));
       } catch (e) {
-        if (e.code === 11000) {
+        if (e.code === 11000 || e.status === 409) {
           const o = await Order.findOne({ requestKey: data.requestKey }).lean();
           if (o && o.fingerprint === fingerprint)
             return res.json(paymentResponse(o));
         }
         throw e;
+      } finally {
+        await session.endSession();
       }
     },
   );
@@ -308,12 +335,28 @@ async function createApp(config) {
     const status = v.str(req.body.status, "Статус", 20);
     if (!["pending", "paid", "shipped", "cancelled"].includes(status))
       v.fail("Неправильний статус");
-    const o = await Order.findByIdAndUpdate(
-      v.id(req.params.id),
-      { status },
-      { new: true, runValidators: true },
-    );
-    if (!o) v.fail("Замовлення не знайдено", 404);
+    const id = v.id(req.params.id);
+    const session = await mongoose.startSession();
+    try {
+      await session.withTransaction(async () => {
+        const o = await Order.findById(id).session(session);
+        if (!o) v.fail("Замовлення не знайдено", 404);
+        if (o.status === "cancelled" && status !== "cancelled")
+          v.fail("Скасоване замовлення не можна відновити", 409);
+        if (status === "cancelled" && o.status !== "cancelled" && o.stockReserved) {
+          for (const item of o.items)
+            await Product.updateOne(
+              { _id: item.productId },
+              [{ $set: { stockQuantity: { $add: [{ $ifNull: ["$stockQuantity", 99] }, item.qty] } } }],
+              { session },
+            );
+        }
+        o.status = status;
+        await o.save({ session });
+      });
+    } finally {
+      await session.endSession();
+    }
     res.json({ ok: true });
   });
   app.get("/api/np/cities", async (req, res) => {

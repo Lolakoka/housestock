@@ -38,7 +38,8 @@ export async function api(url, options = {}) {
   }
   return data;
 }
-export function quantity(value, onChange) {
+export const available = (p) => p.inStock && (p.stockQuantity ?? 99) > 0;
+export function quantity(value, onChange, max = 99) {
   const root = el("div", "quantity");
   const out = el("output", "", value);
   const minus = button("−", () => set(value - 1));
@@ -46,10 +47,10 @@ export function quantity(value, onChange) {
   const plus = button("+", () => set(value + 1));
   plus.setAttribute("aria-label", "Збільшити кількість");
   function set(n) {
-    value = Math.min(99, Math.max(1, n));
+    value = Math.min(max, Math.max(1, n));
     out.textContent = value;
     minus.disabled = value === 1;
-    plus.disabled = value === 99;
+    plus.disabled = value === max;
     onChange(value);
   }
   root.append(minus, out, plus);
@@ -96,4 +97,3 @@ export function image(src, alt) {
   i.loading = "lazy";
   return i;
 }
-

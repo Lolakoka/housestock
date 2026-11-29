@@ -1,4 +1,4 @@
-import { $, el, button, quantity, money, toast, show, api } from "./ui.js";
+import { $, el, button, quantity, money, toast, show, api, available } from "./ui.js";
 let cart = [];
 let checking = false;
 try {
@@ -26,12 +26,17 @@ function save() {
   renderCart();
 }
 export function add(p, qty) {
-  if (!p.inStock) return toast("Товару немає в наявності");
+  if (!available(p)) return toast("Товару немає в наявності");
+  const max = Math.min(99, p.stockQuantity ?? 99);
   const item = cart.find((x) => x.productId === p._id);
-  if (item) item.qty = Math.min(99, item.qty + qty);
+  if (item) {
+    if (item.qty >= max) return toast("У кошику вже вся доступна кількість");
+    item.qty = Math.min(max, item.qty + qty);
+    item.stockQuantity = max;
+  }
   else {
     if (cart.length >= 50) return toast("Не більше 50 різних товарів");
-    cart.push({ productId: p._id, name: p.name, price: p.price, qty, inStock: true });
+    cart.push({ productId: p._id, name: p.name, price: p.price, qty: Math.min(max, qty), stockQuantity: max, inStock: true });
   }
   if (item) item.inStock = true;
   save();
@@ -53,14 +58,21 @@ export async function verifyCart() {
         throw error;
       }
     }));
+    let reduced = false;
     cart.forEach((item, i) => {
-      item.inStock = !!products[i]?.inStock;
+      item.inStock = !!products[i] && available(products[i]);
       if (products[i]) {
         item.name = products[i].name;
         item.price = products[i].price;
+        item.stockQuantity = Math.min(99, products[i].stockQuantity ?? 99);
+        if (item.inStock && item.qty > item.stockQuantity) {
+          item.qty = item.stockQuantity;
+          reduced = true;
+        }
       }
     });
     save();
+    if (reduced) toast("Кількість у кошику зменшено до доступного залишку");
     return cart.every((item) => item.inStock);
   } catch {
     toast("Не вдалося перевірити наявність товарів. Спробуйте ще раз.");
@@ -91,7 +103,7 @@ export function renderCart() {
         item.qty = n;
         lineTotal.textContent = money(item.price * item.qty);
         $("#cart-total").textContent = money(total());
-      }),
+      }, Math.max(1, item.stockQuantity ?? 99)),
       button("Видалити", () => {
         cart = cart.filter((x) => x !== item);
         save();
@@ -118,4 +130,3 @@ export function setupCart() {
     await verifyCart();
   });
 }
-

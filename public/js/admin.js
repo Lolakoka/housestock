@@ -104,7 +104,9 @@ async function loadProducts() {
           "muted",
           p.category +
             " · " +
-            (p.inStock ? "У наявності" : "Немає в наявності"),
+            (p.inStock && (p.stockQuantity ?? 99) > 0
+              ? "Залишок: " + (p.stockQuantity ?? 99) + " шт."
+              : "Немає в наявності"),
         ),
         el("strong", "price", money(p.price)),
       );
@@ -154,6 +156,7 @@ async function edit(id) {
     $("#edit-title").textContent = p ? "Редагування товару" : "Новий товар";
     for (const k of ["name", "description", "price", "category"])
       form.elements[k].value = p?.[k] ?? "";
+    form.elements.stockQuantity.value = p?.stockQuantity ?? (p ? 99 : 1);
     form.elements.inStock.checked = p?.inStock ?? true;
     renderPhotos();
     show("#edit-modal");
@@ -221,6 +224,7 @@ $("#product-form").onsubmit = async (e) => {
       price: Number(f.price.value),
       category: f.category.value,
       inStock: f.inStock.checked,
+      stockQuantity: Number(f.stockQuantity.value),
       images: photos,
     };
     if (new Blob([JSON.stringify(data)]).size > 5 * 1024 * 1024)
@@ -415,4 +419,3 @@ $("#orders-next").onclick = () => {
 api("/auth/me")
   .then(enter)
   .catch(() => {});
-

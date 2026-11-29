@@ -61,7 +61,7 @@ function query(q, keys) {
     if (typeof v !== "string") fail("Параметри запиту мають бути рядками");
 }
 function product(v) {
-  object(v, ["name", "description", "price", "category", "inStock", "images"]);
+  object(v, ["name", "description", "price", "category", "inStock", "stockQuantity", "images"]);
   if (!Array.isArray(v.images) || v.images.length < 1 || v.images.length > 5)
     fail("Додайте від 1 до 5 фото");
   const images = v.images.map((x) => {
@@ -83,6 +83,7 @@ function product(v) {
     price: Math.round(num(v.price, "Ціна", 0.01, 1000000) * 100) / 100,
     category: str(v.category, "Категорія", 80, 1),
     inStock: bool(v.inStock),
+    stockQuantity: num(v.stockQuantity, "Кількість у продажу", 0, 999999, true),
     images,
   };
 }
@@ -216,4 +217,3 @@ module.exports = {
   settings,
   regions,
 };
-

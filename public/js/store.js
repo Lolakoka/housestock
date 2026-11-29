@@ -6,6 +6,7 @@ import {
   api,
   money,
   image,
+  available,
   setupDialogs,
   show,
   toast,
@@ -29,17 +30,17 @@ if (category) {
   document.title = "Каталог — HouseStock";
 }
 function buy(p) {
-  if (!p.inStock) return el("div", "unavailable", "Тимчасово недоступний для замовлення");
+  if (!available(p)) return el("div", "unavailable", "Тимчасово недоступний для замовлення");
   const row = el("div", "buy-row");
   row.append(button("До кошика", () => add(p, 1), "gold"));
   return row;
 }
 function detailBuy(p) {
-  if (!p.inStock) return el("div", "unavailable", "Тимчасово недоступний для замовлення");
+  if (!available(p)) return el("div", "unavailable", "Тимчасово недоступний для замовлення");
   let qty = 1;
   const row = el("div", "detail-buy-row");
   const picker = el("div", "detail-quantity");
-  picker.append(el("span", "", "Кількість для замовлення"), quantity(1, (n) => (qty = n)));
+  picker.append(el("span", "", "Кількість для замовлення"), quantity(1, (n) => (qty = n), Math.min(99, p.stockQuantity ?? 99)));
   row.append(picker, button("Додати до кошика", () => add(p, qty), "gold"));
   return row;
 }
@@ -48,7 +49,7 @@ async function detail(id) {
     const p = await api("/products/" + id);
     const root = $("#product-detail");
     root.replaceChildren();
-    root.classList.toggle("out-of-stock", !p.inStock);
+    root.classList.toggle("out-of-stock", !available(p));
     let current = 0;
     const main = el("div", "gallery-main"),
       photo = image(p.images[0], p.name);
@@ -82,8 +83,8 @@ async function detail(id) {
       el("div", "price", money(p.price)),
       el(
         "p",
-        p.inStock ? "stock" : "stock out",
-        p.inStock ? "У наявності" : "Немає в наявності",
+        available(p) ? "stock" : "stock out",
+        available(p) ? "У наявності" : "Немає в наявності",
       ),
       detailBuy(p),
     );
@@ -95,7 +96,7 @@ async function detail(id) {
 }
 function productCard(p) {
   const card = el("article", "card");
-  card.classList.toggle("out-of-stock", !p.inStock);
+  card.classList.toggle("out-of-stock", !available(p));
   const photo = button("", () => detail(p._id), "photo-button");
   photo.setAttribute("aria-label", "Відкрити " + p.name);
   photo.append(image(p.images[0], p.name));
@@ -110,8 +111,8 @@ function productCard(p) {
     el("div", "price", money(p.price)),
     el(
       "div",
-      p.inStock ? "stock" : "stock out",
-      p.inStock ? "У наявності" : "Немає в наявності",
+      available(p) ? "stock" : "stock out",
+      available(p) ? "У наявності" : "Немає в наявності",
     ),
     buy(p),
   );

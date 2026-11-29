@@ -168,9 +168,12 @@
               list="categories" /><datalist id="categories"></datalist
           ></label>
         </div>
-        <label class="check"
-          ><input type="checkbox" name="inStock" checked /> У наявності</label
-        ><label
+        <div class="two-cols">
+          <label>Кількість у продажу<input name="stockQuantity" type="number" min="0" max="999999" step="1" value="1" required /></label>
+          <label class="check"><input type="checkbox" name="inStock" checked /> Дозволити продаж</label>
+        </div>
+        <p class="muted">За нульового залишку товар не можна замовити. Після оформлення замовлення залишок зменшується.</p>
+        <label
           >Фотографії (від 1 до 5)<input
             id="photo-input"
             type="file"
@@ -189,4 +192,3 @@
     <div id="toast" role="status" class="toast" hidden></div>
   </body>
 </html>
-

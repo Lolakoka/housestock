@@ -22,6 +22,7 @@ const Product = mongoose.model(
       price: { type: Number, required: true, min: 0.01 },
       category: { type: String, required: true },
       inStock: { type: Boolean, default: true },
+      stockQuantity: { type: Number, default: 99, min: 0, max: 999999 },
       imageCount: { type: Number, default: 1 },
       images: {
         type: [String],
@@ -88,6 +89,7 @@ const Order = mongoose.model(
         },
       ],
       paymentMethod: { type: String, enum: ["full", "cod"] },
+      stockReserved: { type: Boolean, default: false },
       totalAmount: Number,
       prepaymentAmount: Number,
       codAmount: Number,
@@ -111,4 +113,3 @@ const Order = mongoose.model(
 Order.schema.index({ createdAt: -1 });
 Order.schema.index({ userId: 1, createdAt: -1 });
 module.exports = { Product, Settings, Counter, Order, User };
-
