@@ -31,7 +31,11 @@ export async function api(url, options = {}) {
     body: options.body === undefined ? undefined : JSON.stringify(options.body),
   });
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "Помилка запиту");
+  if (!response.ok) {
+    const error = new Error(data.error || "Помилка запиту");
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }
 export function quantity(value, onChange) {

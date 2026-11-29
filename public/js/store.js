@@ -18,11 +18,11 @@ let page = 1,
   loadId = 0,
   timer;
 function buy(p) {
+  if (!p.inStock) return el("div", "unavailable", "Тимчасово недоступний для замовлення");
   let qty = 1;
   const row = el("div", "buy-row");
   const counter = quantity(1, (n) => (qty = n));
   const b = button("До кошика", () => add(p, qty), "gold");
-  b.disabled = !p.inStock;
   row.append(counter, b);
   return row;
 }
@@ -31,6 +31,7 @@ async function detail(id) {
     const p = await api("/products/" + id);
     const root = $("#product-detail");
     root.replaceChildren();
+    root.classList.toggle("out-of-stock", !p.inStock);
     let current = 0;
     const main = el("div", "gallery-main"),
       photo = image(p.images[0], p.name);
@@ -77,6 +78,7 @@ async function detail(id) {
 }
 function productCard(p) {
   const card = el("article", "card");
+  card.classList.toggle("out-of-stock", !p.inStock);
   const photo = button("", () => detail(p._id), "photo-button");
   photo.setAttribute("aria-label", "Відкрити " + p.name);
   photo.append(image(p.images[0], p.name));
@@ -86,6 +88,7 @@ function productCard(p) {
   body.append(
     el("div", "category", p.category),
     el("h3", "", p.name),
+    ...(p.createdAt ? [el("time", "published-date", "Опубліковано " + new Intl.DateTimeFormat("uk-UA").format(new Date(p.createdAt)))] : []),
     el("div", "price", money(p.price)),
     el(
       "div",
@@ -107,6 +110,7 @@ async function load() {
           q: $("#search").value,
           category: $("#category").value,
           sort: $("#sort").value,
+          published: $("#published").value,
           inStock: $("#in-stock").checked ? "true" : "",
           page,
         }),
@@ -199,7 +203,7 @@ $("#category").onchange = () => {
   page = 1;
   load();
 };
-$("#sort").onchange = $("#in-stock").onchange = () => {
+$("#sort").onchange = $("#published").onchange = $("#in-stock").onchange = () => {
   page = 1;
   load();
 };

@@ -51,7 +51,8 @@
   display: inline;
   color: #fff;
   font-size: 23px;
-  font-weight: 800;
+  font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
+  font-weight: 900;
   letter-spacing: -.035em;
 }
 
@@ -136,7 +137,8 @@
   font-size: clamp(48px, 6vw, 78px);
   line-height: 1.03;
   letter-spacing: -.05em;
-  font-weight: 800;
+  font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
+  font-weight: 900;
 }
 
 .storefront .hero h1 em,
@@ -175,6 +177,8 @@
   line-height: 1.15;
   letter-spacing: -.04em;
   color: #111;
+  font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
+  font-weight: 900;
 }
 
 .showcase-grid {
@@ -282,6 +286,8 @@
   font-size: clamp(38px, 4vw, 54px);
   line-height: 1.08;
   letter-spacing: -.04em;
+  font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
+  font-weight: 900;
 }
 
 .home-promo p {
@@ -300,7 +306,8 @@
 
 .storefront #catalog .section-title h2 {
   color: #111;
-  font-weight: 700;
+  font-family: "Nunito", "Arial Rounded MT Bold", sans-serif;
+  font-weight: 900;
 }
 
 .storefront .info-strip {

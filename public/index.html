@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#161616" />
     <title>HouseStock — речі для вашої оселі</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/light.css" />
     <link rel="stylesheet" href="/css/unslop.css" />
@@ -84,8 +87,16 @@
           ><label class="sort-select"
             >Сортування<select id="sort">
               <option value="new">Спочатку нові</option>
+              <option value="old">Спочатку давніші</option>
               <option value="price_asc">Дешевші</option>
               <option value="price_desc">Дорожчі</option>
+            </select></label
+          ><label class="published-select"
+            >Дата публікації<select id="published">
+              <option value="">За весь час</option>
+              <option value="day">За останню добу</option>
+              <option value="week">За 7 днів</option>
+              <option value="month">За 30 днів</option>
             </select></label
           >
         </div>

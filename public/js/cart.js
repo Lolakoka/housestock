@@ -1,5 +1,6 @@
-import { $, el, button, quantity, money, toast, image, show } from "./ui.js";
+import { $, el, button, quantity, money, toast, show, api } from "./ui.js";
 let cart = [];
+let checking = false;
 try {
   cart = JSON.parse(localStorage.getItem("hs-cart") || "[]")
     .filter(
@@ -25,18 +26,49 @@ function save() {
   renderCart();
 }
 export function add(p, qty) {
+  if (!p.inStock) return toast("Товару немає в наявності");
   const item = cart.find((x) => x.productId === p._id);
   if (item) item.qty = Math.min(99, item.qty + qty);
   else {
     if (cart.length >= 50) return toast("Не більше 50 різних товарів");
-    cart.push({ productId: p._id, name: p.name, price: p.price, qty });
+    cart.push({ productId: p._id, name: p.name, price: p.price, qty, inStock: true });
   }
+  if (item) item.inStock = true;
   save();
   toast("Товар додано до кошика");
 }
 export function clearCart() {
   cart = [];
   save();
+}
+export async function verifyCart() {
+  if (!cart.length) return false;
+  checking = true;
+  renderCart();
+  try {
+    const products = await Promise.all(cart.map(async (item) => {
+      try { return await api("/products/" + item.productId); }
+      catch (error) {
+        if (error.status === 404) return null;
+        throw error;
+      }
+    }));
+    cart.forEach((item, i) => {
+      item.inStock = !!products[i]?.inStock;
+      if (products[i]) {
+        item.name = products[i].name;
+        item.price = products[i].price;
+      }
+    });
+    save();
+    return cart.every((item) => item.inStock);
+  } catch {
+    toast("Не вдалося перевірити наявність товарів. Спробуйте ще раз.");
+    return false;
+  } finally {
+    checking = false;
+    renderCart();
+  }
 }
 export function renderCart() {
   $("#cart-count").textContent = cart.reduce((s, x) => s + x.qty, 0);
@@ -51,6 +83,7 @@ export function renderCart() {
     const icon = el("div", "muted", "HS");
     const body = el("div");
     body.append(el("h3", "", item.name));
+    if (item.inStock === false) body.append(el("p", "stock out", "Немає в наявності — видаліть товар із кошика"));
     const actions = el("div", "cart-actions");
     const lineTotal = el("span", "price", money(item.price * item.qty));
     actions.append(
@@ -75,13 +108,14 @@ export function renderCart() {
     root.append(row);
   }
   $("#cart-total").textContent = money(total());
-  $("#checkout-open").disabled = !cart.length;
+  $("#checkout-open").disabled = checking || !cart.length || cart.some((item) => item.inStock === false);
 }
 export function setupCart() {
   renderCart();
-  $("#cart-open").addEventListener("click", () => {
+  $("#cart-open").addEventListener("click", async () => {
     renderCart();
     show("#cart-modal");
+    await verifyCart();
   });
 }
 

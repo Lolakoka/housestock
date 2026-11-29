@@ -1,5 +1,5 @@
 import { $, el, button, api, money, show, copy, toast } from "./ui.js";
-import { getCart, total, clearCart } from "./cart.js";
+import { getCart, total, clearCart, verifyCart } from "./cart.js";
 import { setupDelivery, delivery } from "./delivery.js";
 let settings, requestKey, requestBody;
 export async function setupCheckout() {
@@ -9,7 +9,8 @@ export async function setupCheckout() {
     "Для відправлення післяплатою потрібна страхувальна передоплата " +
     money(settings.codPrepayment) +
     " на ФОП через ПриватБанк (на випадок, якщо посилку не заберуть). Решта суми сплачується під час отримання на пошті. Якщо вартість товарів не перевищує передоплату, сплачується повна вартість.";
-  $("#checkout-open").onclick = () => {
+  $("#checkout-open").onclick = async () => {
+    if (!(await verifyCart())) return;
     $("#cart-modal").close();
     $("#checkout-error").textContent = "";
     updateAmounts();
